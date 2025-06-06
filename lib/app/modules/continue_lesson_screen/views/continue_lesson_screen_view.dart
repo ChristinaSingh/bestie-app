@@ -1,0 +1,138 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+
+import 'package:get/get.dart';
+import 'package:responsive_sizer/responsive_sizer.dart';
+
+import '../../../common/app_bar.dart';
+import '../../../common/colors.dart';
+import '../../../common/common_widgets.dart';
+import '../../../common/responsive_size.dart';
+import '../../../common/text_styles.dart';
+import '../../../data/constants/icons_constant.dart';
+import '../../../data/constants/image_constants.dart';
+import '../../../data/constants/string_constants.dart';
+import '../../book_screen/views/book_screen_view.dart';
+import '../controllers/continue_lesson_screen_controller.dart';
+
+class ContinueLessonScreenView extends GetView<ContinueLessonScreenController> {
+  const ContinueLessonScreenView({super.key});
+  final List<Map<String, dynamic>> books = const [
+    {
+      'title': 'Winter Fairy',
+      'author': 'Martin Franci',
+      'progress': 0.71,
+    },
+    {
+      'title': 'Spring Blossom',
+      'author': 'Emily Clark',
+      'progress': null,
+    },
+    {
+      'title': 'Summer Dreams',
+      'author': 'James Turner',
+      'progress': null,
+    },
+    {
+      'title': 'Autumn Whisper',
+      'author': 'Sophia Reed',
+      'progress': null,
+    },
+    {
+      'title': 'Midnight Tales',
+      'author': 'Liam Scott',
+      'progress': null,
+    },
+    {
+      'title': 'Ocean Secrets',
+      'author': 'Olivia Morgan',
+      'progress': null,
+    },
+  ];
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: buildAppBar(context),
+      body: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: 25.0.px,
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: 40.px),
+            Text(StringConstants.continueLesson,
+                style: MyTextStyle.whiteStyle18
+                    .copyWith(fontSize: 22.px, fontWeight: FontWeight.w500)),
+            SizedBox(height: 20.px),
+            Expanded(
+              child: ListView.builder(
+                itemCount: books.length,
+                padding: EdgeInsets.zero,
+                itemBuilder: (context, index) {
+                  final book = books[index];
+                  final progress = book['progress'] as double?;
+
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: 20.px),
+                    child: Container(
+                      padding: EdgeInsets.all(12.px),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(25.px),
+                        color: Color(0xff333333),
+                      ),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                height: 95,
+                                width: 95.px,
+                                padding: EdgeInsets.all(20.px),
+                                child: CommonWidgets.appIconsSvg(
+                                  assetName: IconConstants.icDoc,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15.px),
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(width: 17.px),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Text(book['title'],
+                                      style: MyTextStyle.whiteBold16),
+                                  SizedBox(height: 5.px),
+                                  Text(book['author'],
+                                      style: MyTextStyle.whiteStyle14),
+                                ],
+                              ),
+                              Spacer(),
+                              CommonWidgets.appIconsSvg(
+                                assetName: IconConstants.icArrow,
+                                height: 30.px,
+                                width: 30.px,
+                              ),
+                            ],
+                          ),
+                          if (progress != null) ...[
+                            SizedBox(height: 14.px),
+                            CustomProgressBar(value: progress),
+                          ],
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "782330639008",
+    "project_id": "bestie-8b4a5",
+    "storage_bucket": "bestie-8b4a5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:782330639008:android:93ee2c9b3aa275c93d0fc5",
+        "android_client_info": {
+          "package_name": "com.bestie.bestie"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "782330639008-8fdfvh6m71lvucv4deuiep0kjmfgrmoq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bestie.bestie",
+            "certificate_hash": "c9bd5a9adde487e2bea63aa9f82e3ab2b08eb340"
+          }
+        },
+        {
+          "client_id": "782330639008-e02k4275hhdk0laeqiek99co033557oh.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1rUxsGKhjkvcIw_QYbSHGw8Jv4l2yYdU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "782330639008-e02k4275hhdk0laeqiek99co033557oh.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "782330639008-dq32184drqtdc779i24qsq8cgio7a1gs.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.bestie.bestie"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

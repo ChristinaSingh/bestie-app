@@ -16,10 +16,11 @@ import 'package:responsive_sizer/responsive_sizer.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:simple_gradient_text/simple_gradient_text.dart';
 import '../data/apis/api_constants/api_key_constants.dart';
-import '../data/constants/icons_constant.dart';
 import '../data/constants/image_constants.dart';
 import '../data/constants/string_constants.dart';
 import 'colors.dart';
+
+enum AppSnackType { info, success, error, warning }
 
 class CommonWidgets {
   // static appBar(
@@ -123,14 +124,146 @@ class CommonWidgets {
     Toast? toastLength,
     double? textSize,
   }) {
-    return Fluttertoast.showToast(
-      msg: message ?? "",
-      toastLength: toastLength ?? Toast.LENGTH_SHORT,
-      gravity: toastGravity ?? ToastGravity.TOP,
-      timeInSecForIosWeb: 1,
-      backgroundColor: backgroundColor ?? Theme.of(Get.context!).primaryColor,
-      textColor: textColor ?? Colors.white,
-      fontSize: textSize ?? 16.0,
+    final selectedGravity = toastGravity ?? ToastGravity.TOP;
+    final snackPosition = selectedGravity == ToastGravity.BOTTOM
+        ? SnackPosition.BOTTOM
+        : SnackPosition.TOP;
+    final duration = (toastLength ?? Toast.LENGTH_SHORT) == Toast.LENGTH_LONG
+        ? const Duration(seconds: 4)
+        : const Duration(seconds: 2);
+
+    showThemedSnackBar(
+      message: message ?? '',
+      snackType: _inferSnackType(message ?? ''),
+      snackPosition: snackPosition,
+      duration: duration,
+      backgroundColor: backgroundColor,
+      textColor: textColor,
+      textSize: textSize ?? 16.0,
+    );
+    return Future<bool?>.value(true);
+  }
+
+  static AppSnackType _inferSnackType(String message) {
+    final value = message.toLowerCase();
+    if (value.contains('error') ||
+        value.contains('failed') ||
+        value.contains('invalid') ||
+        value.contains('wrong') ||
+        value.contains('unable') ||
+        value.contains('not found')) {
+      return AppSnackType.error;
+    }
+    if (value.contains('success') ||
+        value.contains('great') ||
+        value.contains('updated') ||
+        value.contains('done') ||
+        value.contains('complete')) {
+      return AppSnackType.success;
+    }
+    if (value.contains('warning') || value.contains('careful')) {
+      return AppSnackType.warning;
+    }
+    return AppSnackType.info;
+  }
+
+  static ({Color background, Color text, IconData icon}) _snackTheme(
+      AppSnackType snackType, Color? customBackground, Color? customText) {
+    switch (snackType) {
+      case AppSnackType.success:
+        return (
+          background: customBackground ?? snackSuccessColor,
+          text: customText ?? snackTextColor,
+          icon: Icons.check_circle_rounded,
+        );
+      case AppSnackType.error:
+        return (
+          background: customBackground ?? snackErrorColor,
+          text: customText ?? snackTextColor,
+          icon: Icons.error_rounded,
+        );
+      case AppSnackType.warning:
+        return (
+          background: customBackground ?? snackWarningColor,
+          text: customText ?? snackTextColor,
+          icon: Icons.warning_rounded,
+        );
+      case AppSnackType.info:
+        return (
+          background: customBackground ?? snackInfoColor,
+          text: customText ?? snackTextColor,
+          icon: Icons.info_rounded,
+        );
+    }
+  }
+
+  static void showThemedSnackBar({
+    required String message,
+    AppSnackType snackType = AppSnackType.info,
+    SnackPosition snackPosition = SnackPosition.BOTTOM,
+    Duration duration = const Duration(seconds: 2),
+    Color? backgroundColor,
+    Color? textColor,
+    double textSize = 15,
+  }) {
+    if (message.trim().isEmpty) {
+      return;
+    }
+
+    final theme = _snackTheme(snackType, backgroundColor, textColor);
+
+    if (Get.isSnackbarOpen) {
+      Get.closeCurrentSnackbar();
+    }
+
+    Get.showSnackbar(
+      GetSnackBar(
+        snackPosition: snackPosition,
+        backgroundColor: Colors.transparent,
+        padding: EdgeInsets.zero,
+        margin: EdgeInsets.symmetric(horizontal: 14.px, vertical: 12.px),
+        duration: duration,
+        borderRadius: 14.px,
+        isDismissible: true,
+        dismissDirection: DismissDirection.horizontal,
+        messageText: Container(
+          decoration: BoxDecoration(
+            color: theme.background,
+            borderRadius: BorderRadius.circular(14.px),
+            border: Border.all(color: snackBorderColor, width: 1.px),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.2),
+                blurRadius: 14,
+                offset: const Offset(0, 6),
+              ),
+            ],
+          ),
+          padding: EdgeInsets.symmetric(horizontal: 14.px, vertical: 12.px),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Icon(
+                theme.icon,
+                color: theme.text,
+                size: 18.px,
+              ),
+              SizedBox(width: 10.px),
+              Expanded(
+                child: Text(
+                  message,
+                  style: TextStyle(
+                    color: theme.text,
+                    fontSize: textSize,
+                    fontWeight: FontWeight.w600,
+                    height: 1.25,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 
@@ -506,7 +639,10 @@ class CommonWidgets {
                                 .textTheme
                                 .headlineMedium
                                 ?.copyWith(
-                                    fontSize: 14.px, color: textColorLite),
+                                  fontSize: 14.px,
+                                  color: textColorLite,
+                                  fontWeight: FontWeight.w700,
+                                ),
                         decoration: InputDecoration(
                           errorText: errorText,
                           counterText: '',
@@ -549,8 +685,15 @@ class CommonWidgets {
     );
   }
 
-  static countryCodePicker(
-      {ValueChanged<CountryCode>? onChanged, String? initialSelection}) {
+  static countryCodePicker({
+    ValueChanged<CountryCode>? onChanged,
+    String? initialSelection,
+    TextStyle? textStyle,
+    TextStyle? dialogTextStyle,
+    TextStyle? searchStyle,
+    Color? dialogBackgroundColor,
+    bool showFlagMain = false,
+  }) {
     return CountryCodePicker(
       boxDecoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14.px),
@@ -591,17 +734,31 @@ class CommonWidgets {
         ),
       ),
       padding: EdgeInsets.zero,
-      showFlagMain: false,
+      showFlagMain: showFlagMain,
       onChanged: onChanged,
       initialSelection: initialSelection ?? 'IN',
       showCountryOnly: false,
       showDropDownButton: false,
       showOnlyCountryWhenClosed: false,
       alignLeft: false,
-      textStyle: Theme.of(Get.context!)
-          .textTheme
-          .displayMedium
-          ?.copyWith(fontSize: 14.px),
+      searchStyle: searchStyle ??
+          TextStyle(
+            color: textColor,
+            fontSize: 14.px,
+            fontWeight: FontWeight.w500,
+          ),
+      dialogTextStyle: dialogTextStyle ??
+          TextStyle(
+            color: textColor,
+            fontSize: 15.px,
+            fontWeight: FontWeight.w600,
+          ),
+      dialogBackgroundColor: dialogBackgroundColor ?? primary3Color,
+      textStyle: textStyle ??
+          Theme.of(Get.context!)
+              .textTheme
+              .displayMedium
+              ?.copyWith(fontSize: 14.px),
     );
   }
 
@@ -685,8 +842,8 @@ class CommonWidgets {
         labelStyle: labelStyle,
         fillColor: fillColor ?? Theme.of(Get.context!).scaffoldBackgroundColor,
         filled: filled ?? true,
-        contentPadding:
-            contentPadding ?? EdgeInsets.symmetric(horizontal: 20.px),
+        contentPadding: contentPadding ??
+            EdgeInsets.symmetric(horizontal: 20.px, vertical: 5.px),
         hintStyle: hintStyle ??
             Theme.of(Get.context!).textTheme.titleMedium?.copyWith(
                 color: hintTextColor
@@ -827,17 +984,12 @@ class CommonWidgets {
     }
   }
 
-  static ScaffoldFeatureController<SnackBar, SnackBarClosedReason> snackBarView(
-      {String title = '', bool success = false}) {
-    var snackBar = SnackBar(
-      content: Text(title,
-          style: Theme.of(Get.context!)
-              .textTheme
-              .displayMedium
-              ?.copyWith(fontSize: 14.px, color: primary3Color)),
-      backgroundColor: success ? Colors.green : Colors.redAccent,
+  static void snackBarView({String title = '', bool success = false}) {
+    showThemedSnackBar(
+      message: title,
+      snackType: success ? AppSnackType.success : AppSnackType.error,
+      snackPosition: SnackPosition.BOTTOM,
     );
-    return ScaffoldMessenger.of(Get.context!).showSnackBar(snackBar);
   }
 
   ///For Check Post Api Response
@@ -870,7 +1022,6 @@ class CommonWidgets {
     bool wantSuccessToast = false,
     bool wantErrorToast = true,
   }) async {
-    Map<String, dynamic> responseMap = jsonDecode(response?.body ?? "");
     if (response != null && response.statusCode == 200) {
       return true;
     } else if (response != null && response.statusCode == 401) {
@@ -881,13 +1032,13 @@ class CommonWidgets {
   }
 
   static void showMyToastMessage(String message) {
-    Fluttertoast.showToast(
-        msg: message,
-        toastLength: Toast.LENGTH_SHORT,
-        gravity: ToastGravity.CENTER,
-        timeInSecForIosWeb: 1,
-        textColor: Colors.white,
-        fontSize: 16.0);
+    showThemedSnackBar(
+      message: message,
+      snackType: _inferSnackType(message),
+      snackPosition: SnackPosition.BOTTOM,
+      duration: const Duration(seconds: 2),
+      textSize: 15,
+    );
   }
 
   static void showAlertDialog(

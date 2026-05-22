@@ -15,11 +15,11 @@ class BottonNavBarBinding extends Bindings {
     Get.lazyPut<HomeScreenController>(
           () => HomeScreenController(),
     );
-    Get.lazyPut<BookScreenController>(
-          () => BookScreenController(),
-    );
     Get.lazyPut<ChatScreenController>(
           () => ChatScreenController(),
+    );
+    Get.lazyPut<BookScreenController>(
+          () => BookScreenController(),
     );
     Get.lazyPut<ProfileScreenController>(
           () => ProfileScreenController(),

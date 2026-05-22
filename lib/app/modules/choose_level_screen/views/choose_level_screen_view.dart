@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
+import '../../../common/colors.dart';
 import '../../../common/common_widgets.dart';
+import '../../../common/onboarding_flow_manager.dart';
 import '../../../common/responsive_size.dart';
 import '../../../common/text_styles.dart';
 import '../../../data/constants/icons_constant.dart';
@@ -17,6 +19,9 @@ class ChooseLevelScreenView extends GetView<ChooseLevelScreenController> {
 
   @override
   Widget build(BuildContext context) {
+    // 🔁 Step 1: Retrieve previous form data
+    final Map<String, dynamic> formData = Get.arguments;
+
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Obx(() {
@@ -25,25 +30,33 @@ class ChooseLevelScreenView extends GetView<ChooseLevelScreenController> {
             // Background Image
             Positioned.fill(
               child: Image.asset(
-                ImageConstants.imgBoy, // Your background image
+                ImageConstants.imgBoy,
                 fit: BoxFit.cover,
               ),
             ),
 
-            // Blur effect
             Positioned.fill(
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 1, sigmaY: 1),
                 child: Container(color: Colors.black.withOpacity(0)),
               ),
             ),
-
-            // Dark overlay
+            // Color overlay
             Positioned.fill(
               child: Container(
-                color: const Color(0xff083026).withOpacity(0.7),
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      Color(0xFF0a2830).withOpacity(0.24), // top
+                      Color(0xFF0a2830).withOpacity(0.87), // bottom
+                    ],
+                  ),
+                ),
               ),
             ),
+            // Foreground UI
 
             // Foreground UI
             SafeArea(
@@ -55,19 +68,32 @@ class ChooseLevelScreenView extends GetView<ChooseLevelScreenController> {
                     // Back & Logo
                     Row(
                       children: [
-                        GestureDetector(
-                          onTap: () => Get.back(),
-                          child: CommonWidgets.appIconsSvg(
-                            assetName: IconConstants.icBack,
-                            width: 32.px,
-                            height: 32.px,
-                          ),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            GestureDetector(
+                              onTap: () {
+                                Get.back();
+                              },
+                              child: CommonWidgets.appIconsSvg(
+                                assetName: IconConstants.icBack,
+                                width: 32.px,
+                                color: secondaryColorOld,
+                                height: 32.px,
+                              ),
+                            ),
+                            Icon(
+                              Icons.arrow_back_ios_new,
+                              color: primary3Color,
+                              size: 14,
+                            ),
+                          ],
                         ),
                         const Spacer(),
                         CommonWidgets.appIcons(
-                          assetName: ImageConstants.imgSplash,
-                          width: ResponsiveSize.widthPercentage(context, 35),
-                          height: ResponsiveSize.heightPercentage(context, 6),
+                          assetName: ImageConstants.imgNewSplash,
+                          width: ResponsiveSize.widthPercentage(context, 40),
+                          height: ResponsiveSize.heightPercentage(context, 7),
                         ),
                         const Spacer(),
                       ],
@@ -80,13 +106,18 @@ class ChooseLevelScreenView extends GetView<ChooseLevelScreenController> {
                       StringConstants.chooseYourLevel,
                       textAlign: TextAlign.center,
                       style: MyTextStyle.whiteStyle20.copyWith(
-                          fontWeight: FontWeight.w600, fontSize: 20.px),
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontSize: 20.px,
+                      ),
                     ),
 
                     SizedBox(height: 30.px),
 
-                    // Level Selection
+                    // Level Selection Options
                     _buildLevelOption("Beginner", controller),
+                    SizedBox(height: 16.px),
+                    _buildLevelOption("Pre Intermediate", controller),
                     SizedBox(height: 16.px),
                     _buildLevelOption("Intermediate", controller),
                     SizedBox(height: 16.px),
@@ -96,17 +127,37 @@ class ChooseLevelScreenView extends GetView<ChooseLevelScreenController> {
 
                     // Continue Button
                     CommonWidgets.commonElevatedButton(
-                      onPressed: () {
-                        Get.toNamed(Routes.CHOOSE_LEARNING_GOAL_SCREEN);
+                      onPressed: () async {
+                        if (controller.selectedLevel.value.trim().isEmpty) {
+                          CommonWidgets.showMyToastMessage(
+                              'Please choose your level.');
+                          return;
+                        }
+                        formData['learning_level'] =
+                            controller.selectedLevel.value;
+                        await controller.persistSelectedLevel();
+                        await OnboardingFlowManager.saveProgress(
+                          nextRoute: Routes.CHOOSE_LEVEL_NEW_SCREEN,
+                          data: formData,
+                        );
+
+                        print(
+                            "formData of CHOOSE_LEVEL_NEW_SCREEN ::: ${formData}");
+                        Get.toNamed(
+                          // Routes.CHOOSE_LEARNING_GOAL_SCREEN,
+                          Routes.CHOOSE_LEVEL_NEW_SCREEN,
+                          arguments: formData,
+                        );
                       },
                       borderRadius: 30.px,
                       child: Text(
                         StringConstants.continueButton,
-                        style: MyTextStyle.blackBold16.copyWith(
-                          fontWeight: FontWeight.w500,
+                        style: MyTextStyle.blackBold20.copyWith(
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ),
+
                     SizedBox(height: 30.px),
                   ],
                 ),
@@ -128,9 +179,7 @@ class ChooseLevelScreenView extends GetView<ChooseLevelScreenController> {
         padding: EdgeInsets.symmetric(vertical: 16.px),
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: isSelected
-              ? Colors.cyanAccent
-              : Color(0xffC9A58F).withOpacity(0.3),
+          color: isSelected ? primaryColor : primary3Color.withOpacity(0.2),
           borderRadius: BorderRadius.circular(16.px),
         ),
         child: Text(

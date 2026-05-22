@@ -1,7 +1,9 @@
 import 'dart:ui';
 
-const primaryColor = Color(0xff00E7F2);
-const secondaryColor = Color(0xFF037EFB);
+const primaryColorOld = Color(0xff00E7F2);
+const primaryColor = Color(0xff7FFFD4);
+const secondaryColorOld = Color(0xFF037EFB);
+const secondaryColor = Color(0xffF94F02);
 const blackColor = Color(0xff000000);
 const whiteColor = Color(0xffFFFFFF);
 
@@ -15,6 +17,9 @@ const iconButtonColor = Color(0xFF23262F);
 const redG = Color(0xFFD44638);
 const blueF = Color(0xFF4267B2);
 const eyeColor = Color(0xFFC2C3CB);
+const progressColor = Color(0xff0b777a);
+const emojiColor = Color(0xff677a77);
+const box1Color = Color(0xff566b66);
 
 /// Gradient purple
 const gradientPurple1 = Color(0xff391A49);
@@ -26,6 +31,7 @@ const gradientPurple6 = Color(0xff1F1A5A);
 const gradientPurple7 = Color(0xff4237C0);
 
 const primary3Color = Color(0xFFFFFFFF);
+const softWhiteNEw = Color(0xFFf5f0eb);
 const backgroundColor = Color(0xFFFFFFFF);
 const primary4Color = Color(0xFFFCFCFD);
 const primary5Color = Color(0x60FCFCFD);
@@ -42,3 +48,14 @@ const editTextButton = Color(0xFFE8E8E8);
 const transparentColor = Color(0xB3C0C0C0);
 
 const greenColor = Color(0xFF00cc00);
+
+const newPrimaryColor = Color(0xff7FFFD4);
+const newSecondColor = Color(0xffF94F02);
+
+// Themed snackbar colors
+const snackInfoColor = Color(0xFF16505A);
+const snackSuccessColor = Color(0xFF0F7A62);
+const snackErrorColor = Color(0xFFA93A46);
+const snackWarningColor = Color(0xFF8A6416);
+const snackTextColor = Color(0xFFFFFFFF);
+const snackBorderColor = Color(0x59FFFFFF);

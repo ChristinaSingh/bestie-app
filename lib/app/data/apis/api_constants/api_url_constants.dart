@@ -1,87 +1,33 @@
 class ApiUrlConstants {
-  static const String baseUrl =
-      'https://server-php-8-3.technorizen.com/drommen/api';
-  static const String baseUrlForGetMethodParams =
-      'server-php-8-3.technorizen.com';
+  static const String baseUrl = 'https://api.bestie.study/besties/';
+  static const String baseUrlForGetMethodParams = 'api.bestie.study';
 
-  static const String endPointOfUserSignup = '${baseUrl}register';
+  static const String endPointOfSignUpApi = '${baseUrl}auth/register';
+  static const String endPointOfLoginApi = '${baseUrl}auth/login';
+  static const String endPointOfSocialLoginApi = '${baseUrl}v1/social-login';
+  static const String endPointOfPasswordResetApi =
+      '${baseUrl}auth/reset-password';
+  static const String endPointOfOtpVerificationApi =
+      '${baseUrl}auth/verify-otp';
+  static const String endPointOfSetPasswordApi = '${baseUrl}auth/set-password';
+  static const String endPointOfGetUserLessons = '${baseUrl}lessons';
+  static const String endPointOfUserProfileApi = '${baseUrl}auth/profile';
+  static const String endPointOfUserChaptersApi = '${baseUrl}lesson/chapters';
+  static const String endPointOfChaptersContentApi =
+      '${baseUrl}lesson/chapter/detail';
+  static const String endPointOfCategories = '${baseUrl}categories';
+  static const String endPointOfLessons = '${baseUrl}lessons';
+  static const String endPointOfLessonsAiList = '${baseUrl}lesson/list';
+  static const String endPointOfLessonsStart = '${baseUrl}lesson/start';
+  static const String endPointOfLessonsNext = '${baseUrl}lesson/next';
+  static const String endPointOfLessonsReset = '${baseUrl}lesson/reset';
+  static const String endPointOfProgress = '${baseUrl}lesson/progress/';
+  static const String endPointOfQuestions = '${baseUrl}questions';
+  static const String endPointOfNextQuestion = '${baseUrl}quiz/next-question';
+  static const String endPointOfDeleteAccount = '${baseUrl}user/delete/';
 
-  /// admin api
-  static const String endPointOfSignInApi = '$baseUrl/auth/signup';
-  static const String endPointOfLogInApi = '$baseUrl/auth/login';
-  static const String endPointOfGetProfileApi = '$baseUrl/auth/get-profile';
-  static const String endPointOfGetAccountStatusApi = '$baseUrl/admin/getuser';
-  static const String endPointOfAddEvent = '$baseUrl/admin/festival-create';
-  static const String endPointOfAddArtist = '$baseUrl/admin/artists-create';
-  static const String endPointOfGetEventSchema =
-      '$baseUrl/admin/get-festival-events';
-  static const String endPointOfGetArtistList = '$baseUrl/admin/get-artists';
-  static const String endPointOfGetVimmelBilderList =
-      '$baseUrl/admin/get-vimmelbilders';
-  static const String endPointOfAddVimmelBilderImage =
-      '$baseUrl/admin/vimmelbilder-create';
-  static const String endPointOfGetFoodList = '$baseUrl/admin/get-matanddrycks';
-  static const String endPointOfAddFood = '$baseUrl/admin/matanddrycks-create';
-  static const String endPointOfGetPartnerList =
-      '$baseUrl/admin/get-partnersanderbjudanden';
-  static const String endPointOfAddPartner =
-      '$baseUrl/admin/partnersanderbjudanden-create';
-  static const String endPointOfGetCompetitionList =
-      '$baseUrl/admin/get-competitionandvote';
-  static const String endPointOfAddCompetition =
-      '$baseUrl/admin/competitionandvote-create';
-  static const String endPointOfAddCompetitionAnswer =
-      '$baseUrl/admin/submit-competitionandvote';
-  static const String endPointOfSendFeedback =
-      '$baseUrl/admin/feedbacks_create';
-  static const String endPointOfGetAreaList = '$baseUrl/admin/get-arena';
-  static const String endPointOfAddArea = '$baseUrl/admin/arenalocation-create';
-  static const String endPointOfAddTicket = '$baseUrl/admin/ticket-create';
-  static const String endPointOfAddAreaImage = '$baseUrl/admin/update-arena';
-  static const String endPointOfGetTicketList = '$baseUrl/admin/get-ticket';
-  static const String endPointOfGetFestivalInfo = '$baseUrl/admin/get-info';
-  static const String endPointOfGetAppSetting =
-      '$baseUrl/admin/get-generalsetting';
-  static const String endPointOfGetSocialUsers =
-      '$baseUrl/auth/get_socialusers';
-  static const String endPointOfUpdateSocialStatus =
-      '$baseUrl/auth/update-profile';
-  static const String endPointOfFriendshipOrLoveStatus =
-      '$baseUrl/admin/user-relationship-choices';
-  static const String endPointOfGetChatUsersList =
-      '$baseUrl/admin/get-chat-list';
-  static const String endPointOfGetOutsideGroupUsersList =
-      '$baseUrl/admin/get_ungroupusers';
-  static const String endPointOfGetChats = '$baseUrl/admin/get-chats';
-  static const String endPointOfSendMessage = '$baseUrl/admin/send-chat';
-  static const String endPointOfUpdateAppSetting =
-      '$baseUrl/admin/update-generalsetting';
-  static const String endPointOfGetAllUsers = '$baseUrl/admin/get-all-users';
-  static const String endPointOfDeleteUser = '$baseUrl/admin/deleteUserById';
-  static const String endPointOfSendNotification =
-      '$baseUrl/admin/sendnotification';
-  static const String endPointOfGetAllNotifications =
-      '$baseUrl/admin/notifications';
-  static const String endPointOfGetNotifications =
-      '$baseUrl/admin/has-new-notifications';
-  static const String endPointOfGetChatGroupsList =
-      '$baseUrl/admin/get-user-groups';
-  static const String endPointOfGetGroupChats =
-      '$baseUrl/admin/get-group-messages';
-  static const String endPointOfSendGroupMessage =
-      '$baseUrl/admin/send-message';
-  static const String endPointOfCreateGroup = '$baseUrl/admin/create-group';
-  static const String endPointOfCreateNewMemberInGroup =
-      '$baseUrl/admin/join-group';
-  static const String endPointOfBlockUser = '$baseUrl/admin/blockchatuser';
-  static const String endPointOfDeleteItem = '$baseUrl/admin/delete-common';
-  static const String endPointOfNewMessageAlert = '$baseUrl/admin/has-new-chat';
-  static const String endPointOfReportUser = '$baseUrl/admin/report-user';
-  static const String endPointOfForgotPassword = '$baseUrl/auth/password-reset';
-  static const String endPointOfOtpVerification = '$baseUrl/auth/verify-otp';
-  static const String endPointOfChangePassword =
-      '$baseUrl/auth/create-new-password';
-  static const String endPointOfDeleteAccount = '$baseUrl/auth/delete-acc';
-  static const String endPointOfLeftGroup =
-      '$baseUrl/admin/leave-group';
+//  static const String endPointOfQuiz = '${baseUrl}quiz/answer';
+  static const String endPointOfQuiz = '${baseUrl}quiz/answer';
+
+  static const String endPointOfUpdateProfile = '${baseUrl}auth/update_profile';
 }

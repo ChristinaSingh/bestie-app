@@ -5,7 +5,7 @@ import 'colors.dart';
 class MThemeData {
   static ThemeData themeData() {
     return ThemeData(
-      fontFamily: 'poppinsLight',
+      fontFamily: 'monolithLight',
       primaryColor: primaryColor,
       secondaryHeaderColor: primaryColor,
       hintColor: primaryColor,
@@ -15,9 +15,6 @@ class MThemeData {
       unselectedWidgetColor: primaryColor,
       scaffoldBackgroundColor: blackColor,
       cardColor: backgroundColor,
-      cardTheme: const CardTheme(
-        surfaceTintColor: backgroundColor,
-      ),
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: primaryColor,
         selectionColor: primaryColor.withOpacity(0.3),
@@ -33,15 +30,21 @@ class MThemeData {
         onPrimary: backgroundColor,
         onSecondary: backgroundColor,
       ),
-      dialogTheme: const DialogTheme(
-        backgroundColor: backgroundColor,
-        titleTextStyle: TextStyle(
-            color: primaryColor, fontSize: 18, fontWeight: FontWeight.bold),
-        contentTextStyle: TextStyle(color: Colors.black),
-      ),
       textTheme: ThemeData.dark().textTheme.apply(
-        bodyColor: Colors.white,
-        displayColor: Colors.white,
+            bodyColor: Colors.white,
+            displayColor: Colors.white,
+          ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: snackInfoColor,
+        contentTextStyle: const TextStyle(
+          color: snackTextColor,
+          fontWeight: FontWeight.w600,
+        ),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+          side: const BorderSide(color: snackBorderColor),
+        ),
       ),
     );
   }

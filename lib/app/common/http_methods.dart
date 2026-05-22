@@ -231,13 +231,14 @@ class MyHttp {
         if (bodyParams != null) {
           if (kDebugMode) print("bodyParams:: $bodyParams");
           bodyParams.forEach((key, value) {
-            request.fields[key] = value;
+            request.fields[key] = value?.toString() ?? '';
           });
         }
         var response = await request.send();
         res = await http.Response.fromStream(response);
         if (kDebugMode) print("CALLING:: ${res.body}");
-        if (await CommonWidgets.responseCheckForPostMethod(response: res ,wantSnackBar: false)) {
+        if (await CommonWidgets.responseCheckForPostMethod(
+            response: res, wantSnackBar: false)) {
           checkResponse?.call(response.statusCode);
           return res;
         } else {
@@ -295,7 +296,7 @@ class MyHttp {
         if (bodyParams != null) {
           if (kDebugMode) print("bodyParams:: $bodyParams");
           bodyParams.forEach((key, value) {
-            request.fields[key] = value;
+            request.fields[key] = value?.toString() ?? '';
           });
         }
         var response = await request.send();

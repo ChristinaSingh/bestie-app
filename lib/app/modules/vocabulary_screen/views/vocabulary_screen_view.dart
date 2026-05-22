@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:responsive_sizer/responsive_sizer.dart';
 
 import '../../../common/app_bar.dart';
+import '../../../common/colors.dart';
 import '../../../common/common_widgets.dart';
 import '../../../common/text_styles.dart';
 import '../../../data/constants/icons_constant.dart';
@@ -12,6 +13,7 @@ import '../controllers/vocabulary_screen_controller.dart';
 
 class VocabularyScreenView extends GetView<VocabularyScreenController> {
   const VocabularyScreenView({super.key});
+
   final List<Map<String, dynamic>> books = const [
     {
       'title': 'Winter Fairy',
@@ -44,9 +46,11 @@ class VocabularyScreenView extends GetView<VocabularyScreenController> {
       'progress': null,
     },
   ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: softWhiteNEw,
       extendBody: true,
       appBar: buildAppBar(context),
       body: Padding(
@@ -56,8 +60,10 @@ class VocabularyScreenView extends GetView<VocabularyScreenController> {
           children: [
             SizedBox(height: 35.px),
             Text(StringConstants.reviewVocab,
-                style: MyTextStyle.whiteStyle18
-                    .copyWith(fontSize: 22.px, fontWeight: FontWeight.w500)),
+                style: MyTextStyle.whiteStyle18.copyWith(
+                    fontSize: 22.px,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black)),
             SizedBox(height: 20.px),
             Expanded(
               child: ListView.builder(
@@ -73,7 +79,7 @@ class VocabularyScreenView extends GetView<VocabularyScreenController> {
                       padding: EdgeInsets.all(12.px),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(25.px),
-                        color: Color(0xff333333),
+                        color: primaryColor.withOpacity(0.7),
                       ),
                       child: Column(
                         children: [
@@ -83,13 +89,13 @@ class VocabularyScreenView extends GetView<VocabularyScreenController> {
                                 height: 95,
                                 width: 95.px,
                                 padding: EdgeInsets.all(20.px),
-                                child: CommonWidgets.appIconsSvg(
-                                  assetName: IconConstants.icDoc,
-                                ),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(15.px),
-                                  color: Colors.white,
+                                  color: primary3Color,
                                 ),
+                                child: CommonWidgets.appIconsSvg(
+                                    assetName: IconConstants.icDoc,
+                                    color: secondaryColor),
                               ),
                               SizedBox(width: 17.px),
                               Column(
@@ -98,18 +104,26 @@ class VocabularyScreenView extends GetView<VocabularyScreenController> {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(book['title'],
-                                      style: MyTextStyle.whiteBold16),
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 20.0,
+                                        fontWeight: FontWeight.w400,
+                                      )),
                                   SizedBox(height: 5.px),
                                   Text(book['author'],
-                                      style: MyTextStyle.whiteStyle14),
+                                      style: TextStyle(
+                                        color: Colors.black,
+                                        fontSize: 16.0,
+                                        fontWeight: FontWeight.w300,
+                                      )),
                                 ],
                               ),
                               Spacer(),
                               CommonWidgets.appIconsSvg(
-                                assetName: IconConstants.icArrow,
-                                height: 30.px,
-                                width: 30.px,
-                              ),
+                                  assetName: IconConstants.icArrow,
+                                  height: 30.px,
+                                  width: 30.px,
+                                  color: secondaryColor),
                             ],
                           ),
                         ],

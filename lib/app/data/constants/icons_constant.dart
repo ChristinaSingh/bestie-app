@@ -1,5 +1,6 @@
 class IconConstants {
   static const String icEmail = 'assets/icons/ic_email.svg';
+  static const String icLogoBlackHorizontal = 'assets/icons/ic_logo_black_horizontal_new.png';
   static const String icPassword = 'assets/icons/ic_password.svg';
   static const String icUser = 'assets/icons/ic_user.svg';
   static const String icMobile = 'assets/icons/ic_mobile.svg';
@@ -30,6 +31,26 @@ class IconConstants {
   static const String icMale = 'assets/icons/ic_male.svg';
   static const String icExpanded= 'assets/icons/ic_expanded.svg';
   static const String icNormal = 'assets/icons/ic_normal.svg';
+  static const String icProgress = 'assets/icons/ic_progress.svg';
+  static const String icBadge = 'assets/icons/ic_badge.svg';
+  static const String icChat = 'assets/icons/ic_chat.svg';
+  static const String icStar = 'assets/icons/ic_star.svg';
+  static const String icLessonCard = 'assets/icons/ic_lesson_card.svg';
+  static const String icSmile = 'assets/icons/ic_smile.png';
+  static const String icEmoji = 'assets/icons/ic_emoji.png';
+  static const String icEmoji3 = 'assets/icons/ic_emoji3.png';
+  static const String icEmojiThumb ='assets/icons/ic_emoji_thumb.png';
+  static const String icMessages = 'assets/icons/ic_message.png';
+  static const String icStayLearning = 'assets/icons/ic_stay_learning.png';
+  static const String icVocabulary = 'assets/icons/ic_vocabulary.png';
+  static const String icSmileGreen ='assets/icons/ic_smile_green.png';
+  static const String icArrowRight = 'assets/icons/ic_arrowright.png';
+  static const String icSpeaker = 'assets/icons/ic_speaker.png';
+  static const String icStop = 'assets/icons/ic_stop.png';
+  static const String icPause = 'assets/icons/ic_pause.png';
+  static const String icPlay = 'assets/icons/ic_play_circle.png';
+  static const String icSpeedNext = 'assets/icons/ic_speed_next.png';
+  static const String icSpeedBack = 'assets/icons/ic_speed_back.png';
 }
 
 

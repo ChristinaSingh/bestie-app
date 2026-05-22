@@ -19,12 +19,16 @@ class ChatScreenView extends GetView<ChatScreenController> {
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+    print("Width::::: $width, Height: $height");
+
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: _buildAppBar(context),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: 24.px,
+          horizontal: width > 450 ? 30.px : 24.px,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -33,11 +37,11 @@ class ChatScreenView extends GetView<ChatScreenController> {
             Text(
               StringConstants.message,
               style: MyTextStyle.whiteStyle18.copyWith(
-                fontSize: 22.px,
-                fontWeight: FontWeight.w500,
+                fontSize: width > 450 ? 30.px : 22.px,
+                fontWeight: width > 450 ? FontWeight.w600 : FontWeight.w600,
               ),
             ),
-            SizedBox(height: 20.px),
+            width > 450 ? SizedBox(height: 30.px) : SizedBox(height: 20.px),
             TextField(
               style: const TextStyle(color: Colors.white),
               decoration: InputDecoration(
@@ -51,9 +55,9 @@ class ChatScreenView extends GetView<ChatScreenController> {
                   ),
                 ),
                 hintText: 'Search here...',
-                hintStyle: const TextStyle(
+                hintStyle: TextStyle(
                   color: Colors.white,
-                  fontSize: 14,
+                  fontSize: width > 450 ? 25 : 14,
                   fontWeight: FontWeight.w400,
                 ),
                 filled: true,
@@ -65,28 +69,28 @@ class ChatScreenView extends GetView<ChatScreenController> {
                 ),
               ),
             ),
-            SizedBox(height: 20.px),
+            width > 450 ? SizedBox(height: 30.px) : SizedBox(height: 20.px),
             Expanded(
               child: ListView.builder(
                 itemCount: 8,
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: EdgeInsets.only(
-                        bottom: 18.px),
-
+                      bottom: width > 450 ? 25 : 18,
+                    ),
                     child: InkWell(
-                      onTap: (){
+                      onTap: () {
                         Get.toNamed(Routes.USER_CHAT_SCREEN);
                       },
                       child: SizedBox(
                         width: double.infinity,
-                        height: 60.px,
+                        height: width > 450 ? 75.px : 65.px,
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Container(
-                              height: 60.px,
-                              width: 60.px,
+                              height: width > 450 ? 75.px : 65.px,
+                              width: width > 450 ? 70.px : 60.px,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(20.px),
                                 color: const Color(0xff4d4d4d),
@@ -105,13 +109,25 @@ class ChatScreenView extends GetView<ChatScreenController> {
                                 children: [
                                   Text(
                                     "Marvin McKinney",
-                                    style: MyTextStyle.whiteBold16,
+                                    style: MyTextStyle.whiteStyle14.copyWith(
+                                      fontSize: width > 450 ? 25.px : 16.px,
+                                      color: Colors.white,
+                                      fontWeight: width > 450
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
+                                    ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   SizedBox(height: 5.px),
                                   Text(
                                     "Nemo enim ipsam voluptatem",
-                                    style: MyTextStyle.whiteStyle14,
+                                    style: MyTextStyle.whiteStyle14.copyWith(
+                                      fontSize: width > 450 ? 18.px : 12.px,
+                                      color: Colors.white,
+                                      fontWeight: width > 450
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
+                                    ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ],
@@ -123,8 +139,15 @@ class ChatScreenView extends GetView<ChatScreenController> {
                               children: [
                                 Text(
                                   "2:11",
-                                  style: MyTextStyle.whiteBold16,
+                                  style:  MyTextStyle.whiteStyle14.copyWith(
+                                    fontSize: width > 450 ?25.px : 16.px,
+                                    color: Colors.white,
+                                    fontWeight: width > 450
+                                        ? FontWeight.w700
+                                        : FontWeight.w500,
+                                  ),
                                 ),
+
                                 Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
@@ -133,9 +156,13 @@ class ChatScreenView extends GetView<ChatScreenController> {
                                   ),
                                   child: Text(
                                     "2",
-                                    style: MyTextStyle.whiteBold12
-                                        .copyWith(fontWeight: FontWeight.w500),
-                                  ),
+                                    style: MyTextStyle.whiteStyle14.copyWith(
+                                      fontSize: width > 450 ? 16.px : 12.px,
+                                      color: Colors.black,
+                                      fontWeight: width > 450
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
+                                    ),)
                                 ),
                               ],
                             )
@@ -158,7 +185,7 @@ class ChatScreenView extends GetView<ChatScreenController> {
       toolbarHeight: 75,
       backgroundColor: Colors.black,
       elevation: 0,
-      surfaceTintColor:  Colors.black,
+      surfaceTintColor: Colors.black,
       title: Padding(
         padding: const EdgeInsets.only(top: 8.0),
         child: SizedBox(

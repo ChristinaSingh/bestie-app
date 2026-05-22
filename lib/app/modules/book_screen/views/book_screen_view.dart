@@ -1,6 +1,7 @@
 import 'package:bestie/app/common/colors.dart';
 import 'package:bestie/app/common/progress_bar.dart';
 import 'package:bestie/app/data/constants/icons_constant.dart';
+import 'package:bestie/app/routes/app_pages.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -59,7 +60,7 @@ class BookScreenView extends GetView<BookScreenController> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 20.px),
+            SizedBox(height: 30.px),
             Align(
               alignment: Alignment.topCenter,
               child: CommonWidgets.appIcons(
@@ -73,7 +74,6 @@ class BookScreenView extends GetView<BookScreenController> {
                 style: MyTextStyle.whiteStyle18
                     .copyWith(fontSize: 22.px, fontWeight: FontWeight.w500)),
             SizedBox(height: 20.px),
-
             Expanded(
               child: ListView.builder(
                 itemCount: books.length,
@@ -98,12 +98,12 @@ class BookScreenView extends GetView<BookScreenController> {
                                 height: 95,
                                 width: 95.px,
                                 padding: EdgeInsets.all(20.px),
-                                child: CommonWidgets.appIconsSvg(
-                                  assetName: IconConstants.icDoc,
-                                ),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(15.px),
                                   color: Colors.white,
+                                ),
+                                child: CommonWidgets.appIconsSvg(
+                                  assetName: IconConstants.icDoc,
                                 ),
                               ),
                               SizedBox(width: 17.px),
@@ -120,10 +120,15 @@ class BookScreenView extends GetView<BookScreenController> {
                                 ],
                               ),
                               Spacer(),
-                              CommonWidgets.appIconsSvg(
-                                assetName: IconConstants.icArrow,
-                                height: 30.px,
-                                width: 30.px,
+                              GestureDetector(
+                                onTap: (){
+                                  Get.toNamed(Routes.PROGRESS_SCREEN);
+                                },
+                                child: CommonWidgets.appIconsSvg(
+                                  assetName: IconConstants.icArrow,
+                                  height: 30.px,
+                                  width: 30.px,
+                                ),
                               ),
                             ],
                           ),

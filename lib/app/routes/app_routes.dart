@@ -29,6 +29,35 @@ abstract class Routes {
   static const PRIVACY_POLICY_SCREEN = _Paths.PRIVACY_POLICY_SCREEN;
   static const HELP_CENTER_SCREEN = _Paths.HELP_CENTER_SCREEN;
   static const SUGGESTIONS_SCREEN = _Paths.SUGGESTIONS_SCREEN;
+  static const PROGRESS_SCREEN = _Paths.PROGRESS_SCREEN;
+  static const LESSONS_SCREEN = _Paths.LESSONS_SCREEN;
+  static const LESSONS_DETAILS_SCREEN = _Paths.LESSONS_DETAILS_SCREEN;
+  static const CHAPTERS_SCREEN = _Paths.CHAPTERS_SCREEN;
+  static const CHOOSE_LEVEL_NEW_SCREEN = _Paths.CHOOSE_LEVEL_NEW_SCREEN;
+  static const MAKING_MISTAKE_SCREEN = _Paths.MAKING_MISTAKE_SCREEN;
+  static const UNDERSTAND_NATIVE_SPEAKER_SCREEN =
+      _Paths.UNDERSTAND_NATIVE_SPEAKER_SCREEN;
+  static const FORGOT_WORDS_QUESTION_SCREEN =
+      _Paths.FORGOT_WORDS_QUESTION_SCREEN;
+  static const NATIVE_SPEAKER_SCREEN = _Paths.NATIVE_SPEAKER_SCREEN;
+  static const FORGET_WORDS_SCREEN = _Paths.FORGET_WORDS_SCREEN;
+  static const PRACTICE_ENGLISH_SCREEN = _Paths.PRACTICE_ENGLISH_SCREEN;
+  static const LEARNING_STYLE_SCREEN = _Paths.LEARNING_STYLE_SCREEN;
+  static const FASTER_WITH_AI_SCREEN = _Paths.FASTER_WITH_AI_SCREEN;
+  static const NO_WORRIES_SCREEN = _Paths.NO_WORRIES_SCREEN;
+  static const CURRENT_LEVEL_SCREEN = _Paths.CURRENT_LEVEL_SCREEN;
+  static const MANY_ENGLISH_WORDS_SCREEN = _Paths.MANY_ENGLISH_WORDS_SCREEN;
+  static const INTERMEDIATE_WORDS_SCREEN = _Paths.INTERMEDIATE_WORDS_SCREEN;
+  static const STRUGGLE_LEARNING_SCREEN = _Paths.STRUGGLE_LEARNING_SCREEN;
+  static const STUDY_DAILY_SCREEN = _Paths.STUDY_DAILY_SCREEN;
+  static const MOTIVATED_SCREEN = _Paths.MOTIVATED_SCREEN;
+  static const THANKSFOR_SHARING_SCREEN = _Paths.THANKSFOR_SHARING_SCREEN;
+  static const LOADER_SCREEN = _Paths.LOADER_SCREEN;
+  static const NOUN_SCREEN = _Paths.NOUN_SCREEN;
+  static const LESSON_AI_SCREEN = _Paths.LESSON_AI_SCREEN;
+  static const TARNSLATION_QUISION_SCREEN = _Paths.TARNSLATION_QUISION_SCREEN;
+  static const THEME_WISE_CHAT = _Paths.THEME_WISE_CHAT;
+  static const NOTIFICATION_SCREEN = _Paths.NOTIFICATION_SCREEN;
 }
 
 abstract class _Paths {
@@ -59,4 +88,32 @@ abstract class _Paths {
   static const PRIVACY_POLICY_SCREEN = '/privacy-policy-screen';
   static const HELP_CENTER_SCREEN = '/help-center-screen';
   static const SUGGESTIONS_SCREEN = '/suggestions-screen';
+  static const PROGRESS_SCREEN = '/progress-screen';
+  static const LESSONS_SCREEN = '/lessons-screen';
+  static const LESSONS_DETAILS_SCREEN = '/lessons-details-screen';
+  static const CHAPTERS_SCREEN = '/chapters-screen';
+  static const CHOOSE_LEVEL_NEW_SCREEN = '/choose-level-new-screen';
+  static const MAKING_MISTAKE_SCREEN = '/making-mistake-screen';
+  static const UNDERSTAND_NATIVE_SPEAKER_SCREEN =
+      '/understand-native-speaker-screen';
+  static const FORGOT_WORDS_QUESTION_SCREEN = '/forgot-words-question-screen';
+  static const NATIVE_SPEAKER_SCREEN = '/native-speaker-screen';
+  static const FORGET_WORDS_SCREEN = '/forget-words-screen';
+  static const PRACTICE_ENGLISH_SCREEN = '/practice-english-screen';
+  static const LEARNING_STYLE_SCREEN = '/learning-style-screen';
+  static const FASTER_WITH_AI_SCREEN = '/faster-with-ai-screen';
+  static const NO_WORRIES_SCREEN = '/no-worries-screen';
+  static const CURRENT_LEVEL_SCREEN = '/current-level-screen';
+  static const MANY_ENGLISH_WORDS_SCREEN = '/many-english-words-screen';
+  static const INTERMEDIATE_WORDS_SCREEN = '/intermediate-words-screen';
+  static const STRUGGLE_LEARNING_SCREEN = '/struggle-learning-screen';
+  static const STUDY_DAILY_SCREEN = '/study-daily-screen';
+  static const MOTIVATED_SCREEN = '/motivated-screen';
+  static const THANKSFOR_SHARING_SCREEN = '/thanksfor-sharing-screen';
+  static const LOADER_SCREEN = '/loader-screen';
+  static const NOUN_SCREEN = '/noun-screen';
+  static const LESSON_AI_SCREEN = '/lesson-ai-screen';
+  static const TARNSLATION_QUISION_SCREEN = '/tarnslation-quision-screen';
+  static const THEME_WISE_CHAT = '/theme-wise-chat';
+  static const NOTIFICATION_SCREEN = '/notification-screen';
 }

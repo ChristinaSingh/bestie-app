@@ -7,42 +7,42 @@ class MyTextStyle {
 
 
   /// black color normal using Poppins Regular
-  static TextStyle blackStyle8 = const TextStyle(color: Colors.black, fontSize: 8, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle blackStyle10 = const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle blackStyle12 = const TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle blackStyle14 = const TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle blackStyle16 = const TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle blackStyle18 = const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle blackStyle20 = const TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
+  static TextStyle blackStyle8 = const TextStyle(color: Colors.black, fontSize: 8, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle blackStyle10 = const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle blackStyle12 = const TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle blackStyle14 = const TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle blackStyle16 = const TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle blackStyle18 = const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle blackStyle20 = const TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
 
   /// black color bold using Poppins Bold
-  static TextStyle blackBold8 = const TextStyle(color: Colors.black, fontSize: 8, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle blackBold10 = const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle blackBold12 = const TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle blackBold14 = const TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle blackBold16 = const TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle blackBold18 = const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle blackBold20 = const TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
+  static TextStyle blackBold8 = const TextStyle(color: Colors.black, fontSize: 8, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle blackBold10 = const TextStyle(color: Colors.black, fontSize: 10, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle blackBold12 = const TextStyle(color: Colors.black, fontSize: 12, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle blackBold14 = const TextStyle(color: Colors.black, fontSize: 14, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle blackBold16 = const TextStyle(color: Colors.black, fontSize: 16, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle blackBold18 = const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle blackBold20 = const TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
 
 
 
   /// white color normal using Poppins Regular
-  static TextStyle whiteStyle8 = const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle whiteStyle10 = const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle whiteStyle12 = const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle whiteStyle14 = const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle whiteStyle16 = const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle whiteStyle18 = const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
-  static TextStyle whiteStyle20 = const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.normal, fontFamily: 'poppinsLight');
+  static TextStyle whiteStyle8 = const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle whiteStyle10 = const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle whiteStyle12 = const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle whiteStyle14 = const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle whiteStyle16 = const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle whiteStyle18 = const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
+  static TextStyle whiteStyle20 = const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.normal, fontFamily: 'monolithLight');
 
   /// white color bold using Poppins Bold
-  static TextStyle whiteBold8 = const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle whiteBold10 = const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle whiteBold12 = const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle whiteBold14 = const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle whiteBold16 = const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle whiteBold18 = const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
-  static TextStyle whiteBold20 = const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'poppinsRegular');
+  static TextStyle whiteBold8 = const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle whiteBold10 = const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle whiteBold12 = const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle whiteBold14 = const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle whiteBold16 = const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle whiteBold18 = const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
+  static TextStyle whiteBold20 = const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold, fontFamily: 'monolithLight');
 
 
 

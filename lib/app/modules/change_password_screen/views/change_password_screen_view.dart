@@ -15,10 +15,11 @@ import '../controllers/change_password_screen_controller.dart';
 
 class ChangePasswordScreenView extends GetView<ChangePasswordScreenController> {
   const ChangePasswordScreenView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: softWhiteNEw,
       appBar: buildAppBar(context),
       resizeToAvoidBottomInset: true,
       body: Padding(
@@ -33,20 +34,27 @@ class ChangePasswordScreenView extends GetView<ChangePasswordScreenController> {
                 children: [
                   Text(
                     StringConstants.changePassword,
-                    style: MyTextStyle.whiteStyle18
-                        .copyWith(fontSize: 22.px, fontWeight: FontWeight.w500),
+                    style: MyTextStyle.whiteStyle18.copyWith(
+                        fontSize: 22.px,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.black),
                   ),
                 ],
               ),
               SizedBox(height: 20.px),
               Text(
                 "Please put your email to Change your password",
-                style: MyTextStyle.whiteStyle16
-                    .copyWith(fontSize: 16.px, fontWeight: FontWeight.w500),
+                style: MyTextStyle.whiteStyle16.copyWith(
+                    fontSize: 16.px,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black),
               ),
               SizedBox(height: 35.px),
               TextField(
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                ),
                 decoration: InputDecoration(
                   prefixIcon: Padding(
                     padding: const EdgeInsets.all(12.0),
@@ -59,8 +67,8 @@ class ChangePasswordScreenView extends GetView<ChangePasswordScreenController> {
                   hintText: 'Email Address',
                   hintStyle: TextStyle(
                       color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400),
+                      fontSize: 16,
+                      fontWeight: FontWeight.w300),
                   filled: true,
                   fillColor: Color(0xff707070),
                   contentPadding: EdgeInsets.all(18.px),
@@ -90,7 +98,7 @@ class ChangePasswordScreenView extends GetView<ChangePasswordScreenController> {
           child: Text(
             StringConstants.send,
             style: MyTextStyle.blackBold16.copyWith(
-                fontWeight: FontWeight.w800, fontFamily: 'poppinsBold'),
+                fontSize: 20, fontWeight: FontWeight.w700, color: Colors.black),
           ),
         ),
       ),

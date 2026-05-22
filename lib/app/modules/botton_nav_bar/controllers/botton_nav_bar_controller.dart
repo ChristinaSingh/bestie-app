@@ -1,24 +1,47 @@
 import 'dart:io';
-
 import 'package:bestie/app/common/colors.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
 import '../../../common/common_widgets.dart';
+import '../../conversation_screen/controllers/conversation_screen_controller.dart';
+import '../../conversation_screen/views/conversation_screen_view.dart';
+import '../../home_screen/views/home_screen_view.dart';
+import '../../profile_screen/views/profile_screen_view.dart';
+import '../../theme_wise_chat/views/theme_wise_chat_view.dart';
+
+var selectedIndex = 0.obs;
 
 class BottonNavBarController extends GetxController {
-  var selectedIndex = 0.obs;
-
   void onItemTapped(int index) {
     selectedIndex.value = index;
   }
 
   final count = 0.obs;
+
   @override
   void onInit() {
     super.onInit();
+    Get.put(ConversationScreenController());
+    Future.delayed(Duration(milliseconds: 100), () {
+      SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent, // Change color
+        statusBarIconBrightness: Brightness.dark, // Light or Dark icons
+        systemNavigationBarColor: Colors.black, // Navigation bar color
+        systemNavigationBarIconBrightness: Brightness.light,
+      ));
+    });
   }
+
+  List pages = [
+    HomeScreenView(),
+    ThemeWiseChatView(
+      from: 'NAvBar',
+    ),
+    ProfileScreenView()
+  ];
 
   @override
   void onReady() {
@@ -31,11 +54,10 @@ class BottonNavBarController extends GetxController {
   }
 
   void increment() => count.value++;
+
   onClickBack() {
     showExitAppDialog(Get.context!);
   }
-
-
 
   void showExitAppDialog(BuildContext context) {
     showDialog(
@@ -87,7 +109,8 @@ class BottonNavBarController extends GetxController {
                           });
                         },
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 24, vertical: 10),
                           child: Text(
                             'Exit',
                             style: TextStyle(color: Colors.black),
@@ -116,7 +139,4 @@ class BottonNavBarController extends GetxController {
       },
     );
   }
-
-
-
 }
